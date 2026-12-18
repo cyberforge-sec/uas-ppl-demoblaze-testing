@@ -6,41 +6,48 @@ Stack: Playwright 1.45 + JavaScript + Page Object Model. Total 44 test otomatis.
 
 ## Menjalankan
 
+Pasang dependensi dan browser sekali di awal:
+
 ```bash
 npm install
 npx playwright install chromium firefox
-npm test                      # semua project yang terpasang di mesin kamu
-npm run test:chromium         # Chromium saja
-npm run test:firefox          # Firefox saja
-npm run test:headed           # tampilkan browser saat test berjalan
-npm run report                # buka laporan HTML
-npm run evidence              # tulis screenshot ke evidence/screenshots/
 ```
+
+Jalankan test:
+
+```bash
+npm test
+npm run test:chromium
+npm run test:firefox
+```
+
+`npm test` menjalankan semua project yang terpasang di mesin kamu. Dua perintah
+berikutnya menjalankan satu browser saja. Perintah opsional:
+
+- `npm run test:headed` menampilkan browser saat test berjalan
+- `npm run report` membuka laporan HTML interaktif
 
 ## Struktur
 
-```
-pages/       satu file untuk satu halaman atau modal
-  BasePage.js       membuka home dan menangkap alert()
-  HomePage.js       navbar, katalog, kategori, pagination
-  ProductPage.js    detail produk, Add to cart
-  CartPage.js       baris cart, total, hapus item, Place Order
-  CheckoutPage.js   modal Place Order dan konfirmasi pembelian
-  AuthPage.js       modal Sign up, Log in, Log out
-  ContactPage.js    modal Contact
-data/testData.js    username unik per run, data order valid, data kontak
-tests/       judul test memakai ID kasus, contoh TC-CO-01
-  01-home-navigation.spec.js
-  02-product-catalog.spec.js
-  03-cart.spec.js
-  04-auth.spec.js
-  05-checkout.spec.js
-  06-contact.spec.js
-  07-negative-bug.spec.js
-  08-e2e-flow.spec.js
-evidence/capture-evidence.mjs   script screenshot manual testing
-playwright.config.js            browser matrix dan reporter
-```
+Folder `pages/` memuat satu Page Object per halaman atau modal:
+
+- `BasePage.js` membuka home dan menangkap `alert()`
+- `HomePage.js` menangani navbar, katalog, kategori, dan pagination
+- `ProductPage.js` menangani detail produk dan Add to cart
+- `CartPage.js` menangani baris cart, total, hapus item, dan Place Order
+- `CheckoutPage.js` menangani modal Place Order dan konfirmasi pembelian
+- `AuthPage.js` menangani modal Sign up, Log in, dan Log out
+- `ContactPage.js` menangani modal Contact
+
+File pendukung:
+
+- `data/testData.js` membuat username unik per run dan menyimpan data order valid
+- `playwright.config.js` mengatur browser matrix dan reporter
+- `evidence/screenshots/` menyimpan screenshot bukti pengujian
+
+Folder `tests/` memuat 44 test case. Judul test memakai ID kasus, contoh `TC-CO-01`.
+File `07-negative-bug.spec.js` berisi pembuktian bug. File `08-e2e-flow.spec.js`
+berisi alur signup sampai logout dalam satu test.
 
 ## Catatan implementasi
 
@@ -73,7 +80,7 @@ Run paralel menukar isi cart antar-test.
 
 ## Bukti visual
 
-Screenshot dari `evidence/capture-evidence.mjs` saat menguji Demoblaze langsung.
+Screenshot saat pengujian manual Demoblaze.
 
 Halaman utama (`01-home.png`):
 

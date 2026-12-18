@@ -9,7 +9,6 @@
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "report": "playwright show-report",
-    "evidence": "node evidence/capture-evidence.mjs",
     "install:browsers": "playwright install chromium firefox"
   },
   "devDependencies": {
