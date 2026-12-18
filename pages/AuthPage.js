@@ -4,7 +4,8 @@ const { BasePage } = require('./BasePage');
  * AuthPage — modal Sign up (#signInModal), Log in (#logInModal), dan Log out.
  * Semua feedback memakai alert(): 
  *  Sign up  -> "Sign up successful." / "This user already exist." / "Please fill out Username and Password."
- *  Log in   -> "Welcome <user>" (alert) / "Wrong password." / "User does not exist."
+ *  Log in   -> SUKSES tanpa alert (navbar menampilkan "Welcome <user>", modal tertutup);
+ *              gagal -> alert "Wrong password." / "User does not exist. / "Please fill out..."
  */
 class AuthPage extends BasePage {
   constructor(page) {
@@ -45,13 +46,23 @@ class AuthPage extends BasePage {
     await this.loginModal.waitFor({ state: 'visible', timeout: 10000 });
   }
 
-  /** Isi form log in lalu klik. Mengembalikan teks alert. */
+  /**
+   * Isi form log in lalu klik.
+   * Login SUKSES tidak memunculkan alert (indikatornya navbar "Welcome <user>"),
+   * sedangkan kegagalan memunculkan alert. Karena itu tunggu alert maksimal 3,5 detik
+   * (race) — jangan menggantung tanpa timeout.
+   */
   async logIn(username, password) {
+    this.page._dbLastAlert = null;
     const alertPromise = this.expectNextAlert();
     await this.loginUsername.fill(username);
     await this.loginPassword.fill(password);
     await this.loginButton.click();
-    return alertPromise;
+    const fromAlert = await Promise.race([
+      alertPromise,
+      this.page.waitForTimeout(3500).then(() => this.page._dbLastAlert),
+    ]);
+    return fromAlert || '';
   }
 
   async logOut() {

@@ -21,7 +21,7 @@ test.describe('End-to-End Flow — TC-E2E', () => {
     expect(await auth.signUp(user.username, user.password)).toContain('Sign up successful');
     // 2) Log in
     await auth.openLogin();
-    expect(await auth.logIn(user.username, user.password)).toContain('Welcome');
+    await auth.logIn(user.username, user.password); // sukses tanpa alert; indikator = navbar
     await expect(auth.welcomeUser).toContainText(user.username);
     // 3) Tambah produk dari kategori Phones
     await home.filterByCategory('Phones');

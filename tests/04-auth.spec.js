@@ -34,15 +34,27 @@ test.describe('Authentication — TC-SU, TC-LI, TC-LO', () => {
     expect(alertMsg).toContain('Please fill out');
   });
 
+  // Setiap test LI/LO mendaftar sendiri di context-nya: storage antar-test terisolasi,
+  // sehingga user dari TC-SU-01 tidak otomatis ada di context test lain.
+  async function ensureSignedUp() {
+    await auth.openSignup();
+    await auth.signUp(user.username, user.password); // sukses / already exist sama-sama OK
+    // Modal Sign up tidak tertutup otomatis setelah alert — tutup agar tidak
+    // menghalangi klik menu Log in di navbar.
+    await auth.page.keyboard.press('Escape');
+    await auth.signupModal.waitFor({ state: 'hidden', timeout: 5000 }).catch(() => {});
+  }
+
   test('TC-LI-01: Log in dengan kredensial benar menampilkan Welcome', async () => {
+    await ensureSignedUp();
     await auth.openLogin();
-    const alertMsg = await auth.logIn(user.username, user.password);
-    expect(alertMsg).toContain('Welcome');
+    await auth.logIn(user.username, user.password); // sukses TANPA alert
     await expect(auth.welcomeUser).toBeVisible();
     expect(await auth.getWelcomeText()).toContain(user.username);
   });
 
   test('TC-LI-02: Log in password salah ditolak', async () => {
+    await ensureSignedUp();
     await auth.openLogin();
     const alertMsg = await auth.logIn(user.username, 'password-salah-123');
     expect(alertMsg).toContain('Wrong password');
@@ -61,6 +73,7 @@ test.describe('Authentication — TC-SU, TC-LI, TC-LO', () => {
   });
 
   test('TC-LO-01: Log out mengembalikan navbar ke keadaan awal', async () => {
+    await ensureSignedUp();
     await auth.openLogin();
     await auth.logIn(user.username, user.password);
     await expect(auth.logoutLink).toBeVisible();
