@@ -71,6 +71,26 @@ hasilnya sebagai expected failure dan menyimpan anotasi ID bug. File
 Saya menjalankan test secara serial (`workers: 1`). Cart Demoblaze memakai sesi server.
 Run paralel menukar isi cart antar-test.
 
+## Bukti visual
+
+Screenshot dari `evidence/capture-evidence.mjs` saat menguji Demoblaze langsung.
+
+Halaman utama (`01-home.png`):
+
+![Halaman utama](evidence/screenshots/01-home.png)
+
+Detail produk (`03-product-detail.png`):
+
+![Detail produk](evidence/screenshots/03-product-detail.png)
+
+Cart berisi dua produk (`04-cart.png`):
+
+![Cart](evidence/screenshots/04-cart.png)
+
+BUG-01: pembelian berhasil saat Country, City, Month, Year kosong. Hanya Name dan Card yang terisi (`06-bug-checkout-empty-success.png`):
+
+![BUG-01 checkout](evidence/screenshots/06-bug-checkout-empty-success.png)
+
 ## Browser matrix
 
 | Project | Browser | Bukti run |
