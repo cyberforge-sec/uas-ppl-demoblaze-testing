@@ -16,7 +16,9 @@ class CartPage extends BasePage {
 
   async open() {
     await this.page.goto('/cart.html', { waitUntil: 'domcontentloaded' });
-    await this.page.waitForTimeout(1200);
+    // Cart dimuat via AJAX — tunggu jaringan stabil agar baris/total tidak terbaca kosong (race condition).
+    await this.page.waitForLoadState('networkidle').catch(() => {});
+    await this.page.waitForTimeout(600);
   }
 
   async getRowCount() { return this.rows.count(); }
@@ -47,9 +49,16 @@ class CartPage extends BasePage {
 
   /** Hapus satu item berdasarkan judul produk. */
   async deleteItemByTitle(title) {
+    const before = await this.rows.count();
     const row = this.rows.filter({ hasText: title }).first();
     await row.locator('a[onclick*="deleteItem"]').click();
-    await this.page.waitForTimeout(900);
+    // Cart di-render ulang via AJAX — tunggu jumlah baris benar-benar berkurang 1,
+    // jangan membaca tabel saat transisi kosong sesaat.
+    await this.page.waitForFunction(
+      (b) => document.querySelectorAll('#tbodyid tr').length === b - 1,
+      before, { timeout: 10000 },
+    ).catch(() => {});
+    await this.page.waitForLoadState('networkidle').catch(() => {});
   }
 
   async clickPlaceOrder() {

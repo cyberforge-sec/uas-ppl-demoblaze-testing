@@ -13,7 +13,7 @@ class AuthPage extends BasePage {
     this.signupModal = page.locator('#signInModal');
     this.signupUsername = page.locator('#sign-username');
     this.signupPassword = page.locator('#sign-password');
-    this.signupButton = page.locator('#signInModal button[onclick*="signUp"]');
+    this.signupButton = page.locator('#signInModal button[onclick*="register()"]'); // fungsi asli Demoblaze: register()
     // Log in modal
     this.loginModal = page.locator('#logInModal');
     this.loginUsername = page.locator('#loginusername');

@@ -39,6 +39,7 @@ test.describe('Home & Navigation — TC-HM, TC-UI', () => {
   });
 
   test('TC-HM-05: Pagination Prev kembali ke halaman sebelumnya', async () => {
+    test.fail(true, 'BUG-09: Prev dari halaman 2 mengembalikan daftar bergeser (Nokia..Apple), bukan halaman 1');
     const firstPage = await home.getProductNames();
     await home.goNextPage();
     await home.goPrevPage();

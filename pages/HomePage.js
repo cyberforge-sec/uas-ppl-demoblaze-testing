@@ -78,7 +78,8 @@ class HomePage extends BasePage {
   async goToCart() {
     await this.cartLink.click();
     await this.page.waitForURL(/cart\.html/, { timeout: 15000 });
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForLoadState('networkidle').catch(() => {});
+    await this.page.waitForTimeout(800);
   }
 
   async openAbout() {
