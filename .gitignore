@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+docs/__pycache__/
+evidence/video/
+*.webm
+.DS_Store
+docs/
+evidence/record-demo.mjs

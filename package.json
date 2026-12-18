@@ -1,0 +1,18 @@
+{
+  "name": "uasppl-demoblaze-testing",
+  "version": "1.0.0",
+  "description": "UAS Praktikum Pengujian Perangkat Lunak - Automation Testing Demoblaze dengan Playwright (Page Object Model) - Adiva Dwi Aprianto, RKS 3C",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "evidence": "node evidence/capture-evidence.mjs",
+    "install:browsers": "playwright install chromium firefox"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.45.0"
+  }
+}
