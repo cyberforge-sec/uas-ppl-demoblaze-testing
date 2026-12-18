@@ -1,0 +1,15 @@
+Screenshot: 01-home.png
+Screenshot: 02-category-laptops.png
+Screenshot: 03-product-detail.png
+ALERT: Product added
+ALERT: Product added
+Screenshot: 04-cart.png
+Cart total: 1610
+Screenshot: 05-checkout-modal-empty.png
+Checkout Country/City/Month/Year kosong (hanya Name+Card) -> Thank you for your purchase! | Id: 9740540 | Amount: 1610 USD | Card Number: 1234567812345678 | Name: Adiva Dwi Aprianto | Date: 19/11/2026 | OK
+Screenshot: 06-bug-checkout-empty-success.png
+Screenshot: 07-contact-modal-empty.png
+ALERT: Thanks for the message!!
+Contact kosong -> alert: Thanks for the message!!
+Screenshot: 08-signup-modal.png
+Screenshot: 09-login-modal.png

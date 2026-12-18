@@ -52,14 +52,29 @@ class HomePage extends BasePage {
     await this.page.waitForTimeout(900);
   }
 
+  async _waitFirstProductChanged(prevFirst) {
+    // Pagination me-render ulang daftar secara async. Tunggu produk pertama berubah,
+    // jangan membaca daftar saat render belum selesai (race condition).
+    await this.page.waitForFunction(
+      (prev) => {
+        const a = document.querySelector('.card-title a');
+        return a && a.innerText.trim() !== prev;
+      },
+      prevFirst, { timeout: 10000 },
+    ).catch(() => {});
+    await this.page.waitForTimeout(500);
+  }
+
   async goNextPage() {
+    const prevFirst = (await this.productLinks.first().innerText().catch(() => '')).trim();
     await this.nextButton.click();
-    await this.page.waitForTimeout(900);
+    await this._waitFirstProductChanged(prevFirst);
   }
 
   async goPrevPage() {
+    const prevFirst = (await this.productLinks.first().innerText().catch(() => '')).trim();
     await this.prevButton.click();
-    await this.page.waitForTimeout(900);
+    await this._waitFirstProductChanged(prevFirst);
   }
 
   /** Buka produk berdasarkan nama persis, mis. "Samsung galaxy s6" */
