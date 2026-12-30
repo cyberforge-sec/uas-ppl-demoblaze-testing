@@ -16,29 +16,23 @@ test.describe('End-to-End Flow — TC-E2E', () => {
     const user = uniqueUser('qe2e');
 
     await home.open();
-    // 1) Sign up
     await auth.openSignup();
     expect(await auth.signUp(user.username, user.password)).toContain('Sign up successful');
-    // 2) Log in
     await auth.openLogin();
-    await auth.logIn(user.username, user.password); // sukses tanpa alert; indikator = navbar
+    await auth.logIn(user.username, user.password);
     await expect(auth.welcomeUser).toContainText(user.username);
-    // 3) Tambah produk dari kategori Phones
     await home.filterByCategory('Phones');
     await home.openProductByIndex(0);
     const priceText = await product.getPriceText();
     expect(await product.addToCart()).toContain('Product added');
-    // 4) Cart & total
     await home.goToCart();
     expect(await cart.getTotal()).toBeGreaterThan(0);
     expect(priceText).toMatch(String(await cart.getTotal()));
-    // 5) Checkout valid
     await cart.clickPlaceOrder();
     await checkout.fillForm(validOrder);
     await checkout.purchase();
     await expect(checkout.confirmationTitle).toContainText('Thank you for your purchase');
     await checkout.confirmPurchase();
-    // 6) Log out
     await home.open();
     if (await auth.isLoggedIn()) {
       await auth.logOut();

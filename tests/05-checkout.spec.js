@@ -22,7 +22,6 @@ test.describe('Checkout / Place Order — TC-CO', () => {
       n = await cart.getRowCount();
     }
     await home.open();
-    // Tambah 1 produk
     await home.openProductByIndex(0);
     await product.addToCart();
     await home.goToCart();

@@ -1,9 +1,5 @@
 const { BasePage } = require('./BasePage');
 
-/**
- * ProductPage — halaman detail produk (prod.html?id=...)
- * Berisi: nama, harga, deskripsi, tombol "Add to cart".
- */
 class ProductPage extends BasePage {
   constructor(page) {
     super(page);
@@ -17,7 +13,6 @@ class ProductPage extends BasePage {
   async getName() { return (await this.productName.innerText()).trim(); }
   async getPriceText() { return (await this.productPrice.innerText()).trim(); }
 
-  /** Klik Add to cart dan kembalikan teks alert-nya ("Product added.") */
   async addToCart() {
     const alertPromise = this.expectNextAlert();
     await this.addToCartButton.click();

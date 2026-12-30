@@ -14,7 +14,6 @@ test.describe('Product Catalog & Detail — TC-CTLG, TC-PD', () => {
     await home.filterByCategory('Phones');
     const names = await home.getProductNames();
     expect(names.length).toBeGreaterThan(0);
-    // Semua produk Phones tidak boleh berisi laptop/monitor khas
     expect(names.join(' ').toLowerCase()).not.toContain('macbook');
     expect(names.join(' ').toLowerCase()).not.toContain('apple monitor');
   });

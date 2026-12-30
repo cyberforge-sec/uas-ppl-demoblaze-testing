@@ -1,10 +1,5 @@
 const { BasePage } = require('./BasePage');
 
-/**
- * CheckoutPage — modal Place order (#orderModal) + halaman konfirmasi pembelian.
- * Field: #name #country #city #card #month #year ; tombol Purchase purchase()
- * Konfirmasi tampil sebagai .sweet-alert: "Thank you for your purchase!" + Id/Amount/Card/Date
- */
 class CheckoutPage extends BasePage {
   constructor(page) {
     super(page);

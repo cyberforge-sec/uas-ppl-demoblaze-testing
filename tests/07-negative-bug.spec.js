@@ -6,14 +6,6 @@ const { CheckoutPage } = require('../pages/CheckoutPage');
 const { ContactPage } = require('../pages/ContactPage');
 const { validOrder } = require('../data/testData');
 
-/**
- * NEGATIVE / BUG TESTS
- * Setiap test di file ini ditulis dengan ekspektasi yang BENAR menurut spesifikasi
- * wajar e-commerce. Test ditandai test.fail() karena Demoblaze terbukti melanggarnya
- * (verifikasi manual + probe). Playwright melaporkan test ini sebagai
- * "expected failure" — di laporan disebut FAIL dengan referensi ID bug.
- */
-
 async function cleanCart(page, cart) {
   await cart.open();
   let n = await cart.getRowCount();
@@ -39,16 +31,14 @@ test.describe('Bug Tests — ekspektasi benar, aplikasi melanggar', () => {
   });
 
   test('BUG-01 TC-CO-06: Country/City/Month/Year kosong HARUS ditolak (hanya Name+Card yang divalidasi)', async () => {
-    // Hasil probe live: semua field kosong -> alert "Please fill out Name and Creditcard."
-    // Artinya validasi HANYA memeriksa Name & Card. Country/City/Month/Year boleh kosong.
+
     test.fail(true, 'BUG-01: Country/City/Month/Year kosong diterima (validasi hanya Name+Card)');
     await home.openProductByIndex(0);
     await product.addToCart();
     await home.goToCart();
     await cart.clickPlaceOrder();
-    await checkout.fillForm({ name: 'Adiva', card: '1234567812345678' }); // country/city/month/year kosong
+    await checkout.fillForm({ name: 'Adiva', card: '1234567812345678' });
     await checkout.purchase();
-    // Ekspektasi benar: TIDAK ada konfirmasi sukses
     await expect(checkout.confirmationBox).toBeHidden();
   });
 
@@ -87,8 +77,6 @@ test.describe('Bug Tests — ekspektasi benar, aplikasi melanggar', () => {
   test('BUG-05 TC-CM-03: Contact dengan semua field kosong HARUS ditolak', async () => {
     test.fail(true, 'BUG-05: Send message kosong membalas Thanks for the message!!');
     await contact.open();
-    // Ekspektasi benar: tidak ada alert sukses. SendMessage menunggu alert;
-    // bila aplikasi salah mengirim alert sukses, test ini gagal (sesuai maksud).
     const alertMsg = await contact.sendMessage({ email: '', name: '', message: '' });
     expect(alertMsg).not.toContain('Thanks for the message');
   });

@@ -9,7 +9,7 @@ test.describe('Home & Navigation — TC-HM, TC-UI', () => {
   });
 
   test('TC-HM-01: Halaman utama termuat dengan judul STORE dan produk', async ({ page }) => {
-    // Judul tab browser Demoblaze asli adalah "STORE" (heading H1: PRODUCT STORE)
+
     await expect(page).toHaveTitle(/STORE/i);
     await expect(home.productLinks.first()).toBeVisible();
     const count = await home.getProductCount();

@@ -1,16 +1,11 @@
 const { BasePage } = require('./BasePage');
 
-/**
- * HomePage — halaman utama Demoblaze (index.html)
- * Berisi: navbar, kategori, katalog produk, pagination.
- * Selector memakai pola Demoblaze asli: .card-title a, a.list-group-item, #prev2/#next2
- */
 class HomePage extends BasePage {
   constructor(page) {
     super(page);
     this.navBar = page.locator('#navbarExample');
     this.homeLink = page.locator('#navbarExample a.nav-link[href="index.html"]');
-    // Temuan eksplorasi: link Contact/About memakai data-target, href-nya "#"
+
     this.contactLink = page.locator('#navbarExample a[data-target="#exampleModal"]');
     this.aboutLink = page.locator('#navbarExample a[data-target="#videoModal"]');
     this.cartLink = page.locator('#cartur');
@@ -35,8 +30,7 @@ class HomePage extends BasePage {
   async getProductCount() { return this.productLinks.count(); }
 
   async filterByCategory(category) {
-    // Temuan eksplorasi: list-group hanya berisi Phones/Laptops/Monitors.
-    // Kategori "All" di Demoblaze dicapai dengan klik menu Home (reload index).
+
     if (category === 'All') {
       await this.homeLink.click();
       await this.page.waitForSelector('.card-title a', { timeout: 15000 });
@@ -53,8 +47,7 @@ class HomePage extends BasePage {
   }
 
   async _waitFirstProductChanged(prevFirst) {
-    // Pagination me-render ulang daftar secara async. Tunggu produk pertama berubah,
-    // jangan membaca daftar saat render belum selesai (race condition).
+
     await this.page.waitForFunction(
       (prev) => {
         const a = document.querySelector('.card-title a');
@@ -77,7 +70,6 @@ class HomePage extends BasePage {
     await this._waitFirstProductChanged(prevFirst);
   }
 
-  /** Buka produk berdasarkan nama persis, mis. "Samsung galaxy s6" */
   async openProductByName(name) {
     await this.productLinks.filter({ hasText: name }).first().click();
     await this.page.waitForSelector('.product-content h2, h2.name', { timeout: 15000 }).catch(async () => {

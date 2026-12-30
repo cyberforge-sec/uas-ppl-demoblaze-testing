@@ -3,7 +3,6 @@ const { HomePage } = require('../pages/HomePage');
 const { AuthPage } = require('../pages/AuthPage');
 const { uniqueUser } = require('../data/testData');
 
-// User khusus file ini (dibuat sekali per run file)
 const user = uniqueUser('qaauth');
 
 test.describe('Authentication — TC-SU, TC-LI, TC-LO', () => {
@@ -12,7 +11,6 @@ test.describe('Authentication — TC-SU, TC-LI, TC-LO', () => {
     home = new HomePage(page);
     auth = new AuthPage(page);
     await home.open();
-    // Pastikan dalam keadaan log out
     if (await auth.isLoggedIn()) await auth.logOut();
   });
 
@@ -34,13 +32,10 @@ test.describe('Authentication — TC-SU, TC-LI, TC-LO', () => {
     expect(alertMsg).toContain('Please fill out');
   });
 
-  // Setiap test LI/LO mendaftar sendiri di context-nya: storage antar-test terisolasi,
-  // sehingga user dari TC-SU-01 tidak otomatis ada di context test lain.
   async function ensureSignedUp() {
     await auth.openSignup();
-    await auth.signUp(user.username, user.password); // sukses / already exist sama-sama OK
-    // Modal Sign up tidak tertutup otomatis setelah alert — tutup agar tidak
-    // menghalangi klik menu Log in di navbar.
+    await auth.signUp(user.username, user.password);
+
     await auth.page.keyboard.press('Escape');
     await auth.signupModal.waitFor({ state: 'hidden', timeout: 5000 }).catch(() => {});
   }
@@ -48,7 +43,7 @@ test.describe('Authentication — TC-SU, TC-LI, TC-LO', () => {
   test('TC-LI-01: Log in dengan kredensial benar menampilkan Welcome', async () => {
     await ensureSignedUp();
     await auth.openLogin();
-    await auth.logIn(user.username, user.password); // sukses TANPA alert
+    await auth.logIn(user.username, user.password);
     await expect(auth.welcomeUser).toBeVisible();
     expect(await auth.getWelcomeText()).toContain(user.username);
   });

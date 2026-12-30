@@ -1,10 +1,5 @@
 const { BasePage } = require('./BasePage');
 
-/**
- * ContactPage — modal Contact (#exampleModal)
- * Field: #recipient-email #recipient-name #message-text ; tombol Send message send()
- * Sukses -> alert "Thanks for the message!!"
- */
 class ContactPage extends BasePage {
   constructor(page) {
     super(page);

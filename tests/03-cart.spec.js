@@ -11,7 +11,6 @@ test.describe('Shopping Cart — TC-CART', () => {
     product = new ProductPage(page);
     cart = new CartPage(page);
     await home.open();
-    // Bersihkan cart dari test sebelumnya: buka cart & hapus semua baris
     await cart.open();
     let n = await cart.getRowCount();
     while (n > 0) {

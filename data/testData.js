@@ -1,4 +1,3 @@
-// Data uji — dibuat unik per run agar tidak bentrok akun "This user already exist."
 function uniqueUser(prefix = 'qa') {
   const stamp = Date.now().toString().slice(-8);
   const rand = Math.floor(Math.random() * 900 + 100);
